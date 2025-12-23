@@ -1,0 +1,82 @@
+.overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1100;
+    background-color: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(2px);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    animation: fadeIn var(--motion-standard) var(--ease-out) forwards;
+}
+
+.drawer {
+    width: 100%;
+    max-width: var(--content-width);
+    background-color: var(--color-bg-elevated);
+    border-top: 1px solid var(--color-border);
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    animation: slideUp var(--motion-standard) var(--ease-out) forwards;
+}
+
+.header {
+    padding: var(--space-lg);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.title {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text-primary);
+}
+
+.closeButton {
+    padding: var(--space-xs);
+    color: var(--color-text-secondary);
+    transition: color var(--motion-standard) var(--ease-out);
+}
+
+.closeButton:hover {
+    color: var(--color-text-primary);
+}
+
+.content {
+    flex: 1;
+    overflow-y: auto;
+    padding: var(--space-xl);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(100%);
+    }
+
+    to {
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .overlay,
+    .drawer {
+        animation: none;
+    }
+}
